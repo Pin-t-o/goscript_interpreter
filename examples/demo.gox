@@ -1,0 +1,162 @@
+// =============================================================================
+// demo.gox — Programa de prueba del intérprete en Go
+// Sintaxis principal: var, func, else if, &&, ||.
+// También se aceptan let, function, elseif, and, or por compatibilidad.
+// =============================================================================
+
+print("=== Variables y Aritmética ===");
+
+var x = 10;
+var y = 3;
+
+print(x + y);
+print(x - y);
+print(x * y);
+print(x / y);
+print(x % y);
+print(2 ^ 8);
+
+var nombre = "Laura";
+var saludo = "Hola, " + nombre + "!";
+print(saludo);
+
+var pi = 3.14159;
+var radio = 5.0;
+var area = pi * radio * radio;
+print(area);
+
+print("=== Condicionales ===");
+
+var temperatura = 22;
+if (temperatura > 30) {
+    print("Hace calor");
+} else if (temperatura > 20) {
+    print("Temperatura agradable");
+} else if (temperatura > 10) {
+    print("Hace un poco de frio");
+} else {
+    print("Hace mucho frio");
+}
+
+var tieneSol = true;
+var esFinDeSemana = false;
+
+if (tieneSol && !esFinDeSemana) {
+    print("Buen dia laboral con sol");
+}
+if (tieneSol || esFinDeSemana) {
+    print("Hay algo bueno hoy");
+}
+
+print("=== Bucle While ===");
+var i = 1;
+while (i <= 5) {
+    print(i);
+    i = i + 1;
+}
+
+print("=== While con break ===");
+var n = 0;
+while (true) {
+    n = n + 1;
+    if (n == 4) {
+        break;
+    }
+    print(n);
+}
+
+print("=== Bucle For ===");
+for (var j = 1; j <= 6; j = j + 1) {
+    print(j * j);
+}
+
+print("=== For con continue ===");
+for (var k = 1; k <= 9; k = k + 1) {
+    if (k % 2 == 0) {
+        continue;
+    }
+    print(k);
+}
+
+print("=== Funciones ===");
+var suma = func(a, b) {
+    return a + b;
+};
+print(suma(7, 8));
+
+var maximo = func(a, b) {
+    if (a >= b) {
+        return a;
+    } else {
+        return b;
+    }
+};
+print(maximo(10, 25));
+print(maximo(99, 50));
+
+print("=== Factorial ===");
+var factorial = func(n) {
+    if (n == 0) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+};
+print(factorial(0));
+print(factorial(1));
+print(factorial(5));
+print(factorial(10));
+
+print("=== Fibonacci iterativo ===");
+var fibonacci = func(n) {
+    if (n == 0) {
+        return 0;
+    }
+    if (n == 1) {
+        return 1;
+    }
+    var a = 0;
+    var b = 1;
+    var idx = 2;
+    while (idx <= n) {
+        var temp = a + b;
+        a = b;
+        b = temp;
+        idx = idx + 1;
+    }
+    return b;
+};
+for (var idx = 0; idx <= 9; idx = idx + 1) {
+    print(fibonacci(idx));
+}
+
+print("=== Closure ===");
+var hacerContador = func(inicio) {
+    var contadorFn = func() {
+        return inicio;
+    };
+    return contadorFn;
+};
+var contarDesde10 = hacerContador(10);
+print(contarDesde10());
+
+print("=== Primos del 2 al 20 ===");
+var esPrimo = func(num) {
+    if (num < 2) {
+        return false;
+    }
+    var divisor = 2;
+    while (divisor * divisor <= num) {
+        if (num % divisor == 0) {
+            return false;
+        }
+        divisor = divisor + 1;
+    }
+    return true;
+};
+for (var p = 2; p <= 20; p = p + 1) {
+    if (esPrimo(p)) {
+        print(p);
+    }
+}
+
+print("Programa terminado!");
