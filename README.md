@@ -1,6 +1,6 @@
-# GoScript Interpreter
+# Colucci
 
-Intérprete educativo en Go con arquitectura modular:
+Intérprete Colucci con arquitectura modular:
 
 - `token/`: tipos de token y palabras reservadas.
 - `lexer/`: análisis léxico.
